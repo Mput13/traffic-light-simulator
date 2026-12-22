@@ -10,15 +10,32 @@ def cycle(tlight):
     """
     seconds = tlight.get_current_color_time()
     while seconds > 0:
-        print chr(27) + "[2J"
-        print " ~ " + str(seconds)
-        print tlight.get_current_art()
+        print(chr(27) + "[2J")
+        print(" ~ " + str(seconds))
+        print(tlight.get_current_art())
         if seconds >= 1:
             time.sleep(1)
         elif seconds >= 0:
             time.sleep(seconds)
         seconds -= 1
     tlight.switch_light()
+
+
+def run_maintenance(tlight, seconds):
+    """
+    shows the maintenance mode of a TrafficLight object for a given time,
+    during maintenance mode the color never changes
+    :param tlight: TrafficLight object
+    :param seconds: amount of time maintenance mode should be shown
+    """
+    remaining = seconds
+    while remaining > 0:
+        print(chr(27) + "[2J")
+        print(" maintenance ~ " + str(remaining))
+        print(tlight.get_current_art())
+        step = 1 if remaining >= 1 else remaining
+        time.sleep(step)
+        remaining -= 1
 
 
 def run_cycles(tlight, cycles):
@@ -37,26 +54,27 @@ def run_cycles(tlight, cycles):
             cycles -= 1
 
 
-def handle_input(prompt, outputtype='float'):
+def handle_input(prompt, outputtype='float', allow_zero=False):
     """
     Handles user input, if 'exit' is typed exits program.
     If a non-float is entered it asks user to re-enter input
     :param prompt: string of text for the user prompt
     :param outputtype: a string specifying whether desired datatype of output is int or float
+    :param allow_zero: whether zero is an acceptable value
     """
-    user_input = raw_input(prompt)
+    user_input = input(prompt)
     while True:
         if user_input == 'exit':
-            print "Exiting Traffic Light Simulator. Goodbye!"
+            print("Exiting Traffic Light Simulator. Goodbye!")
             sys.exit()
         elif outputtype == 'int' and user_input == 'forever':
             return 'forever'
         try:
             output = float(user_input)
-            if output > 0:
+            if output > 0 or (allow_zero and output == 0):
                 return output
             else:
                 raise ValueError('Negative numbers are not allowed')
         except ValueError:
-            print "Whoops! That's not right! Please try again."
-            user_input = raw_input(prompt)
+            print("Whoops! That's not right! Please try again.")
+            user_input = input(prompt)
