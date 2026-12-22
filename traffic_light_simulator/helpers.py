@@ -1,5 +1,12 @@
+from __future__ import print_function
+
 import sys
 import time
+
+try:
+    raw_input
+except NameError:  # Python 3
+    raw_input = input
 
 
 def cycle(tlight):
@@ -10,9 +17,9 @@ def cycle(tlight):
     """
     seconds = tlight.get_current_color_time()
     while seconds > 0:
-        print chr(27) + "[2J"
-        print " ~ " + str(seconds)
-        print tlight.get_current_art()
+        print(chr(27) + "[2J")
+        print(" ~ " + str(seconds))
+        print(tlight.get_current_art())
         if seconds >= 1:
             time.sleep(1)
         elif seconds >= 0:
@@ -47,7 +54,7 @@ def handle_input(prompt, outputtype='float'):
     user_input = raw_input(prompt)
     while True:
         if user_input == 'exit':
-            print "Exiting Traffic Light Simulator. Goodbye!"
+            print("Exiting Traffic Light Simulator. Goodbye!")
             sys.exit()
         elif outputtype == 'int' and user_input == 'forever':
             return 'forever'
@@ -58,5 +65,5 @@ def handle_input(prompt, outputtype='float'):
             else:
                 raise ValueError('Negative numbers are not allowed')
         except ValueError:
-            print "Whoops! That's not right! Please try again."
+            print("Whoops! That's not right! Please try again.")
             user_input = raw_input(prompt)
